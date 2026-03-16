@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>VoiceTranslate</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ── HEADER ── -->
+    <header>
+        <div class="logo">VoiceTranslate <span>by AI</span></div>
+        <div class="header-right">
+            <button class="btn-ghost" id="btnInstall">⬇️ Yuklab olish</button>
+            <button class="btn-ghost" id="btnHistory">📋 Tarix</button>
+            <button class="btn-ghost" id="btnApiKey">🔑 API Key</button>
+        </div>
+    </header>
+
+    <!-- ── MAIN ── -->
+    <div class="main">
+
+        <!-- TIL TANLASH -->
+        <div class="lang-bar">
+            <div class="lang-select-wrap">
+                <label>Manba til</label>
+                <select id="sourceLang"></select>
+            </div>
+            <button class="btn-swap" id="btnSwap" title="Tillarni almashtirish">⇄</button>
+            <div class="lang-select-wrap">
+                <label>Tarjima tili</label>
+                <select id="targetLang"></select>
+            </div>
+        </div>
+
+        <!-- MATN PANELLARI -->
+        <div class="panels">
+
+            <!-- Manba -->
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title" id="sourceLabel">🇺🇿 Aytilgan matn</span>
+                    <div class="panel-actions" id="sourceActions" style="display:none">
+                        <button class="icon-btn" id="btnSpeakSource" title="Ovozda o'qish">🔊</button>
+                        <button class="icon-btn" id="btnCopySource" title="Nusxalash">📋</button>
+                    </div>
+                </div>
+                <textarea id="spoken-text" placeholder="Matn shu yerda paydo bo'ladi yoki yozing..."></textarea>
+            </div>
+
+            <!-- Tarjima -->
+            <div class="panel">
+                <div class="panel-head">
+                    <span class="panel-title" id="targetLabel">🇬🇧 Tarjima</span>
+                    <div class="panel-actions" id="targetActions" style="display:none">
+                        <button class="icon-btn" id="btnSpeakTarget" title="Ovozda o'qish">🔊</button>
+                        <button class="icon-btn" id="btnCopyTarget" title="Nusxalash">📋</button>
+                    </div>
+                </div>
+                <div class="translation-content" id="translationBox">
+                    <span class="placeholder">Tarjima bu yerda ko'rinadi...</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- XATO XABARI -->
+        <div class="error-box" id="errorBox"></div>
+
+        <!-- MIKROFON BO'LIMI -->
+        <div class="mic-section">
+            <div class="waveform" id="bars"></div>
+            <div class="mic-area">
+                <div class="mic-wrap" id="micWrap">
+                    <button class="btn-mic" id="btnMic">🎙</button>
+                </div>
+                <div class="mic-hint" id="micHint">Mikrofon tugmasini bosib gapiring</div>
+            </div>
+            <button class="btn-translate" id="btnTranslate" disabled>✨ Tarjima qilish</button>
+        </div>
+
+        <!-- TARIX -->
+        <div class="history-card" id="historyCard">
+            <div class="history-head">
+                <h3>Tarjima tarixi</h3>
+                <button class="btn-clear" id="btnClear">🗑 Tozalash</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">Hali tarjima yo'q</div>
+            </div>
+        </div>
+
+    </div><!-- /main -->
+
+    <!-- API KEY MODAL -->
+    <div class="modal-overlay" id="apiModal">
+        <div class="modal">
+            <h2>🔑 RapidAPI Key</h2>
+            <p>
+                <a href="https://rapidapi.com/RODNRAE/api/google-translate113" target="_blank">
+                    RapidAPI Google Translate
+                </a>
+                dan bepul API key oling va shu yerga kiriting.
+            </p>
+            <div class="api-key-wrap">
+                <input type="password" id="apiKeyInput" placeholder="Masalan: abc123xyz..." />
+                <button class="btn-eye" id="btnToggleKey">👁</button>
+            </div>
+            <div class="api-key-status" id="apiKeyStatus"></div>
+            <div class="modal-btns">
+                <button class="btn-cancel" id="btnCancelKey">Bekor qilish</button>
+                <button class="btn-save" id="btnSaveKey">Saqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
